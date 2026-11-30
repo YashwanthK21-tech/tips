@@ -1168,6 +1168,7 @@ git config --global core.ignorecase false
 ```sh
 git config --global core.editor '$EDITOR'
 ```
+**How it works:** The single quotes make the shell pass the literal `$EDITOR` to Git; they do not expand it now. Git stores that value and expands it through a shell only when a later command needs an editor. `GIT_EDITOR`, if set, takes precedence over `core.editor`. Because the stored value is `$EDITOR`, set `EDITOR` to a usable command or executable path before Git needs an editor. This config command only updates global config; it does not open an editor. Run `python3 work/R11-T038/check.py` to exercise the behavior in temporary repositories.
 
 ### Auto correct typos.
 ```sh
